@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Savora | مطعم سافورا</title>
+<meta name="description" content="سافورا: أكل متحضّر بعناية وملفوف زي الهدية. اطلب على 01040881709">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#home">Savora</a>
+  <nav id="links">
+    <a href="#about">قصتنا</a><a href="#signature">الأطباق المميزة</a><a href="#menu">المنيو</a>
+    <a href="#features">مميزاتنا</a><a href="#reviews">آراء الزباين</a><a href="#contact">تواصل</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="cart-btn" id="cartOpen" aria-label="فتح السلة">السلة <b id="cartCount">0</b></button>
+    <button class="burger" id="burger" aria-label="القائمة"><i></i><i></i></button>
+  </div>
+</header>
+
+<main>
+<!-- 1. HERO -->
+<section class="hero dark" id="home">
+  <div class="hero-text">
+    <p class="tag">مطعم · توصيل · حجز طاولات</p>
+    <h1>Savora</h1>
+    <p class="lead">أكل متحضّر بعناية، بيتغلّف قدامك وبيوصلك زي الهدية.</p>
+    <div class="cta">
+      <a class="btn" href="#menu">شوف المنيو</a>
+      <a class="btn ghost" href="tel:01040881709">اتصل 01040881709</a>
+    </div>
+  </div>
+  
+</section>
+
+<!-- 2. ABOUT -->
+<section class="light" id="about">
+  <div class="wrap split">
+    <div>
+      <h2>قصتنا</h2>
+      <p>بدأ سافورا من مطبخ صغير وفكرة بسيطة: الأكل الحلو ما يحتاجش دوشة. نختار خامات طازة كل يوم، ونطبخ على نار هادية، ونغلّف كل طلب بإيدينا.</p>
+      <p>النتيجة وجبة توصل سخنة ومرتّبة، وتحسّسك إن حد اهتم بيك فعلًا.</p>
+      <img class="about-photo" src="images/about.jpg" alt="أطباق مطعم سافورا" loading="lazy">
+    </div>
+    <div class="stats">
+      <div><b data-count="12000">0</b><span>طلب اتسلّم</span></div>
+      <div><b data-count="45">0</b><span>صنف في المنيو</span></div>
+      <div><b data-count="4.9" data-dec="1">0</b><span>متوسط التقييم</span></div>
+      <div><b data-count="30">0</b><span>دقيقة متوسط التوصيل</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. SIGNATURE -->
+<section class="dark" id="signature">
+  <div class="wrap">
+    <h2>أطباق سافورا المميزة</h2>
+    <p class="sub">أكتر 6 أطباق بيطلبها زباينا. اسحب أو استخدم الأسهم.</p>
+    <div class="slider-bar"><button id="sigPrev" aria-label="السابق">›</button><button id="sigNext" aria-label="التالي">‹</button></div>
+    <div class="slider" id="sigTrack"></div>
+  </div>
+</section>
+
+<!-- 4. MENU -->
+<section class="light" id="menu">
+  <div class="wrap">
+    <h2>المنيو الكامل</h2>
+    <p class="sub">اختار اللي نفسك فيه، وضيفه للسلة، وابعت الطلب على واتساب.</p>
+    <div class="menu-tools">
+      <input type="search" id="search" placeholder="دوّر على طبق...">
+      <select id="sort"><option value="">الترتيب الافتراضي</option><option value="asc">السعر: الأقل أولًا</option><option value="desc">السعر: الأعلى أولًا</option></select>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="empty" id="empty" hidden>مفيش طبق بالاسم ده. جرّب كلمة تانية.</p>
+  </div>
+</section>
+
+<!-- 5. FEATURES -->
+<section class="dark" id="features">
+  <div class="wrap">
+    <h2>ليه سافورا؟</h2>
+    <div class="feat-grid" id="featGrid"></div>
+  </div>
+</section>
+
+<!-- 6. PROCESS -->
+<section class="light" id="process">
+  <div class="wrap">
+    <h2>طلبك بيعدّي بإيه؟</h2>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<!-- 7. REVIEWS -->
+<section class="dark" id="reviews">
+  <div class="wrap narrow">
+    <h2>قالوا عننا</h2>
+    <div class="review" id="review"><p id="rText"></p><small id="rName"></small></div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="light" id="faq">
+  <div class="wrap narrow">
+    <h2>أسئلة شائعة</h2>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<!-- 9. CONTACT -->
+<section class="dark" id="contact">
+  <div class="wrap split">
+    <div>
+      <h2>تواصل معانا</h2>
+      <p class="status" id="status"></p>
+      <p>رقم الطلب والحجز:</p>
+      <a class="phone" href="tel:01040881709">01040881709</a>
+      <p class="hours">كل يوم من 12 الظهر لحد 1 بعد نص الليل</p>
+      <div class="cta"><a class="btn" href="tel:01040881709">اتصل دلوقتي</a><a class="btn ghost" href="https://wa.me/201040881709" target="_blank" rel="noopener">واتساب</a></div>
+    </div>
+    <form class="form" id="resForm">
+      <h3>احجز طاولة</h3>
+      <input name="name" placeholder="الاسم" required>
+      <div class="row"><input type="date" name="date" required><input type="time" name="time" required></div>
+      <input type="number" name="guests" min="1" max="20" placeholder="عدد الأشخاص" required>
+      <button class="btn" type="submit">ابعت الحجز على واتساب</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="light foot"><span>© <b id="year"></b> Savora. كل الحقوق محفوظة.</span><a href="tel:01040881709">01040881709</a></footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head">
+    <div><small>طلبك من سافورا</small><h3>سلة الطلب</h3></div>
+    <button id="cartClose" aria-label="إغلاق السلة">×</button>
+  </div>
+  <div class="cart-progress"><span>راجع الأصناف والحجم قبل إرسال الطلب</span><b id="cartCountLabel">0 صنف</b></div>
+  <div class="drawer-body" id="cartList"></div>
+  <div class="drawer-foot">
+    <label class="cart-input"><span>الاسم</span><input id="cName" placeholder="اسمك" autocomplete="name"></label>
+    <label class="cart-input"><span>عنوان التوصيل</span><input id="cAddr" placeholder="الشارع، المنطقة، رقم العقار" autocomplete="street-address"></label>
+    <div class="total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
+    <button class="btn checkout-btn" id="checkout">تأكيد الطلب على واتساب <span>←</span></button>
+    <button class="link" id="clearCart">إفراغ السلة</button>
+  </div>
+</aside>
+<div class="veil" id="veil"></div>
+<div class="toast" id="toast"></div>
+<button class="totop" id="toTop" aria-label="لأعلى">↑</button>
+
+<script src="js/menu.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
